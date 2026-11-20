@@ -6,13 +6,13 @@ Thanks for helping. This guide covers running Osaurus locally and sending a chan
 
 Osaurus is published in the [Raycast Store](https://www.raycast.com/chrismessina/osaurus).
 Open pull requests against [`raycast/extensions`](https://github.com/raycast/extensions/tree/main/extensions/osaurus),
-not this repository: Raycast reviews every change there, and merged changes sync back here
-automatically. Open [issues](https://github.com/chrismessina/raycast-osaurus/issues) here or in
+not this repository: Raycast reviews every change there, and merged changes come back here in a
+sync pull request. Open [issues](https://github.com/chrismessina/raycast-osaurus/issues) here or in
 `raycast/extensions`, whichever you prefer.
 
 ## Run it locally
 
-You need [Raycast](https://www.raycast.com/) and Node.js 22 or later.
+You need [Raycast](https://www.raycast.com/) and Node.js 22.22.2 or later.
 
 1. In Raycast, find Osaurus in the Store and choose **Fork Extension** from the action panel.
    Raycast checks out only this extension's folder from `raycast/extensions`.
@@ -32,6 +32,8 @@ Raycast's AI settings.
 | `npm run build` | Build the distribution bundle |
 | `npm run lint` | Run Raycast's ESLint and Prettier checks |
 | `npm run fix-lint` | Fix what the linter can fix |
+| `npm run publish` | Open or update the pull request in `raycast/extensions` (`ray publish`) |
+| `prepublishOnly` | Stops `npm publish`: the extension goes to the Raycast Store, never to the npm registry |
 
 ## How it works
 
@@ -50,8 +52,9 @@ media/                       # README images
 ```
 
 - `src/lib/osaurus.ts` wraps the Osaurus server's HTTP API: listing and inspecting models,
-  installing one, and streaming chats from `/v1/chat/completions`. It also finds, starts and quits
-  the Osaurus app when the server is down.
+  installing one, and streaming chats from `/v1/chat/completions`. It also picks which Osaurus app to
+  start (`appToStart()`) and quits it (`quitApp()`); `src/lib/server-toast.ts` starts or restarts the
+  app when the server is down.
 - `src/models.ts` is the `ai.modelProvider` entry in `package.json`. It registers each Osaurus chat
   model with Raycast AI and streams requests through `ai` and `@ai-sdk/openai-compatible`.
 - `src/lib/huggingface.ts` searches Hugging Face for MLX models and parses pasted model links.
