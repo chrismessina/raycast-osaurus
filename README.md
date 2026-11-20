@@ -10,7 +10,7 @@
 
 **Ask the AI models running privately on your Mac, from Raycast.**
 
-[Features](#features) • [Requirements](#requirements) • [Quick Start](#quick-start) • [Usage](#usage) • [Development](#development)
+[Features](#features) • [Requirements](#requirements) • [Quick Start](#quick-start) • [Usage](#usage)
 
 </div>
 
@@ -111,45 +111,6 @@
 
 ---
 
-## Development
-
-### Project Structure
-
-```
-osaurus/
-├── src/
-│   ├── ask-osaurus.tsx          # Ask Osaurus command
-│   ├── manage-models.tsx        # Manage Models command
-│   ├── search-models.tsx        # Search Models command
-│   ├── search-history.tsx       # Search History command
-│   ├── models.ts                # Raycast AI model provider
-│   ├── components/              # Ask chat, forms, empty views
-│   ├── hooks/                   # Chat streaming, selection detail
-│   └── lib/                     # Osaurus API, Hugging Face, history database
-├── assets/                      # Extension icon and runtime images
-├── media/                       # README images
-└── package.json
-```
-
-### Scripts
-
-| Script | Description |
-| --- | --- |
-| `npm run dev` | Start in development mode with hot reload |
-| `npm run build` | Build for production |
-| `npm run lint` | Run Raycast ESLint config |
-| `npm run fix-lint` | Auto-fix lint issues |
-| `npm run publish` | Publish to the Raycast Store |
-
-### Run It
-
-```sh
-npm install
-npm run dev
-```
-
----
-
 ## Tech Stack
 
 | Package | Role |
@@ -160,5 +121,7 @@ npm run dev
 | `@chrismessina/raycast-logger` | Verbose logging |
 
 ---
+
+Want to contribute? See [CONTRIBUTING.md](https://github.com/chrismessina/raycast-osaurus/blob/main/CONTRIBUTING.md).
 
 MIT © [Chris Messina](https://github.com/chrismessina)
