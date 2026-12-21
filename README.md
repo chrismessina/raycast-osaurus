@@ -68,6 +68,7 @@
 | Show / Hide Thinking | `⌘ I`    | The model's reasoning, for models that think       |
 | Copy Answer          | `⌘ ⇧ C`  |                                                    |
 | New Chat             | `⌘ N`    | Clear this chat and start a new one                |
+| Hide / Show Sidebar  | `⌘ ⇧ D`  | Gives the questions the full width                 |
 
 **Manage Models**
 
