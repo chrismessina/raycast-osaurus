@@ -54,7 +54,7 @@ export const streamCompletion: AI.StreamCompletion = async (model, request) => {
   let textChars = 0;
   const key = accessKey();
   // Raycast's request has no abort signal: Stop cancels the stream it reads. Since AI SDK 7.1,
-  // cancelling that stream no longer reaches the HTTP request (it tees the source and keeps a
+  // canceling that stream no longer reaches the HTTP request (it tees the source and keeps a
   // replay branch), so Osaurus kept generating. Aborting this controller in cancel() stops it.
   const controller = new AbortController();
   const provider = createOpenAICompatible({ name: "osaurus", baseURL: `${baseUrl()}/v1`, apiKey: key });
@@ -93,7 +93,7 @@ export const streamCompletion: AI.StreamCompletion = async (model, request) => {
     onError: ({ error }) => turn.error("Failed", { after: elapsed() }, error),
   });
 
-  // Wrapped to stop Osaurus on Stop (above), to log it (AI SDK's onAbort doesn't fire for a cancelled
+  // Wrapped to stop Osaurus on Stop (above), to log it (AI SDK's onAbort doesn't fire for a canceled
   // stream), and to turn a 401 into the error that says to set Access Key: this request goes through
   // the AI SDK, not request(). These are the parts Raycast read when this returned the streamText
   // result itself; AI SDK's type also allows "custom" parts, which Raycast's type doesn't list and
