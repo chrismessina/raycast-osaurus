@@ -67,7 +67,7 @@ export function SearchModels() {
           <List.EmptyView
             icon={Icon.Warning}
             title="Couldn't reach Hugging Face"
-            description={`${exactError.message}; check your connection and try again.`}
+            description={`${exactError.message.replace(/[.!]$/, "")}; check your connection and try again.`}
           />
         ) : (
           exact && (

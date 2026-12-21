@@ -48,8 +48,8 @@ export class AccessKeyError extends HttpError {
     super(
       401,
       hadKey
-        ? "Check the Osaurus access key in the extension's preferences."
-        : "Create an Osaurus access key under Access Keys in its Server settings, then add it in the extension's preferences.",
+        ? "Osaurus rejected the access key, so check it in the extension's preferences."
+        : "Osaurus needs an access key, so create one under Access Keys in its Server settings and add it in the extension's preferences.",
     );
   }
 }
@@ -75,7 +75,7 @@ export async function request(path: string, init?: RequestInit): Promise<Respons
     }
     // A mistyped Server URL isn't a stopped server; say which preference to fix.
     if (!URL.canParse(baseUrl()))
-      throw new Error(`Server URL "${baseUrl()}" isn't a valid URL. Fix it in preferences.`);
+      throw new Error(`Server URL "${baseUrl()}" isn't a valid URL, so fix it in the extension's preferences.`);
     logger.warn(`${method} ${path} failed`, error);
     if (error instanceof Error && error.name === "TimeoutError") throw new Error("Osaurus didn't respond in time");
     throw new ServerDownError();
