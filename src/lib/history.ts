@@ -10,10 +10,7 @@ async function ownerRequest(path: string): Promise<Response> {
     return await request(path, { signal: AbortSignal.timeout(15_000) });
   } catch (error) {
     if (error instanceof HttpError && error.status === 403)
-      throw new HttpError(
-        403,
-        "Osaurus shows its chat history only to its owner. Use an access key with full access, not one made for a single agent.",
-      );
+      throw new HttpError(403, "Chat history needs an access key with full access, not one made for a single agent.");
     throw error;
   }
 }

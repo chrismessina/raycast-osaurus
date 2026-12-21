@@ -48,8 +48,8 @@ export class AccessKeyError extends HttpError {
     super(
       401,
       hadKey
-        ? "Osaurus rejected the access key. Check Access Key in the extension's preferences."
-        : "Osaurus requires an access key. Create one in Osaurus's Server settings, under Access Keys, then add it in the extension's preferences.",
+        ? "Check the Osaurus access key in the extension's preferences."
+        : "Create an Osaurus access key under Access Keys in its Server settings, then add it in the extension's preferences.",
     );
   }
 }

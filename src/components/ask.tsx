@@ -141,7 +141,7 @@ export function Ask({ initialModel }: { initialModel?: string }) {
         <List.EmptyView
           icon={Icon.Download}
           title="No chat models yet"
-          description="Add one with Search Models. Embedding models can't answer questions."
+          description="Add one with Search Models, since embedding models can't answer questions."
           actions={
             <ActionPanel>
               <Action title="Search Models" icon={Icon.MagnifyingGlass} onAction={openSearchModels} />
@@ -153,7 +153,9 @@ export function Ask({ initialModel }: { initialModel?: string }) {
           icon={{ source: "osaurus-logo.svg" }}
           title={question ? "Press ↵ to ask" : "Ask a local model"}
           description={
-            question ? "Press ⌘T for a longer prompt." : `Type a question. ${model ?? ""} answers on your Mac.`
+            question
+              ? "Press ⌘T for a longer prompt."
+              : `Type a question for ${model ?? "a model"} to answer on your Mac.`
           }
         />
       )}
