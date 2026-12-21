@@ -1,21 +1,11 @@
-import {
-  Action,
-  ActionPanel,
-  Icon,
-  Keyboard,
-  List,
-  open,
-  openExtensionPreferences,
-  showToast,
-  Toast,
-} from "@raycast/api";
+import { Action, ActionPanel, Icon, Keyboard, List, openExtensionPreferences } from "@raycast/api";
 import { useCachedState, usePromise } from "@raycast/utils";
 import { useState } from "react";
 import { useSelectionDetail } from "./hooks/use-selection-detail";
 import { exportMarkdown, exportName, getTurns, searchSessions, type Turn } from "./lib/history";
 import { escapeMarkdown, saveMarkdownToDownloads } from "./lib/markdown";
-import { copyError } from "./lib/copy-error";
-import { AccessKeyError, accessKeyTitle, appToStart, OsaurusNotFoundError, ServerDownError } from "./lib/osaurus";
+import { AccessKeyError, accessKeyTitle, ServerDownError } from "./lib/osaurus";
+import { openInOsaurus, OSAURUS_CHATS_SINCE, OSAURUS_CHATS_URL } from "./lib/server-toast";
 import { ServerDownEmptyView } from "./components/server-down";
 
 export default function Command() {
@@ -115,20 +105,10 @@ export default function Command() {
                 </>
               )}
               <Action
-                title="Open Osaurus"
+                title="Open All Chats in Osaurus"
                 icon={Icon.AppWindow}
                 shortcut={Keyboard.Shortcut.Common.Open}
-                // The Osaurus you run. Osaurus has no link to a specific chat, and a bare osaurus:// opens pairing.
-                onAction={async () => {
-                  const app = await appToStart();
-                  if (app) await open(app);
-                  else
-                    await showToast({
-                      style: Toast.Style.Failure,
-                      title: "Couldn't find Osaurus",
-                      primaryAction: copyError(new OsaurusNotFoundError()),
-                    });
-                }}
+                onAction={() => openInOsaurus(OSAURUS_CHATS_URL, OSAURUS_CHATS_SINCE)}
               />
               <Action
                 title={showDetail ? "Hide Sidebar" : "Show Sidebar"}

@@ -329,6 +329,24 @@ export async function appToStart(): Promise<string | undefined> {
   return (installed.find((a) => a.bundleId === "com.dinoki.osaurus") ?? installed[0])?.path;
 }
 
+// Whether an installed Osaurus is at least this version. Betas ("1.0.0-internal.47") compare by their
+// numeric part. An unreadable version counts as older, so callers fall back to what every build has.
+export async function isAtLeast(app: string, version: string): Promise<boolean> {
+  try {
+    const { stdout } = await execFileAsync("/usr/bin/plutil", [
+      "-extract",
+      "CFBundleShortVersionString",
+      "raw",
+      `${app}/Contents/Info.plist`,
+    ]);
+    const installed = stdout.trim().split("-")[0];
+    return /^\d/.test(installed) && installed.localeCompare(version, "en", { numeric: true }) >= 0;
+  } catch (error) {
+    logger.warn("Couldn't read the Osaurus version", error);
+    return false;
+  }
+}
+
 export class OsaurusNotFoundError extends Error {
   constructor() {
     super("Install Osaurus from osaurus.ai, or choose it in the extension's preferences.");

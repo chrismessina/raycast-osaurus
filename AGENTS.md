@@ -37,7 +37,9 @@ with their instructions and evals in `ai.yaml`. `ray build` merges `ai.yaml` ove
   History uses the API instead: `GET /sessions?q=` (title or message text) and `GET /sessions/{id}`
   (`turns`, each with `role` and `content`). 1.0 and Classic 0.25.15 return the same shapes
   (`SessionSummaryDTO`, `SessionTurnDTO` in the Osaurus repo). Both routes are owner-only.
-- **Opening a specific chat.** There is no link for one; Open Osaurus just opens the app.
+- **Opening a specific chat.** There is no link for one, up to 1.0.24. `osaurus://chats/all` (1.0.9+)
+  opens the All chats page, which Search History uses; an older build reads it as an agent-pairing
+  link, so `openInOsaurus()` takes a minimum version and just opens the app below it.
 
 `exportMarkdown()` copies the format of Osaurus's own Markdown export, `ChatSessionExporter.markdown`
 in the Osaurus repo, for the conversation's text: it leaves out attachments, tool calls and the
@@ -48,7 +50,9 @@ capabilities line, which Osaurus's own export includes. Keep the shared parts in
 Osaurus trusts callers on the same Mac without a key, until **Expose to Network** is on: then it stops
 trusting loopback and every route needs `Authorization: Bearer <key>`, even from `localhost`.
 "Require Access Key for Local Admin Routes" separately protects only `/sessions`, `/agents` and
-`/admin/config/*` (`LocalAPIKeyPolicy.swift`). The **Access Key** preference reaches Osaurus two
+`/admin/config/*` (`LocalAPIKeyPolicy.swift`). After 1.0.24 (osaurus-ai/osaurus#3851) that setting is
+gone: a keyless local caller reaches inference, model listing, `/health` and a few read-only routes
+(`isOpenLocalRoute`), and everything else is locked by default, so Search History and the `download-model` tool need a key. The **Access Key** preference reaches Osaurus two
 ways, and an auth change must cover both: `request()` adds `authHeaders()` to every call it makes,
 and the Raycast AI provider (`src/models.ts`) passes `accessKey()` to the AI SDK as `apiKey`. On
 loopback without a requirement the key is ignored. A 401 becomes `AccessKeyError`, whose message
